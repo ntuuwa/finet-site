@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light dark;
+  --background: #faf5ff;
+  --panel: #fff;
+  --text: #211436;
+  --muted: #5d526c;
+  --accent: #6d28d9;
+  --on-accent: #fff;
+  --border: #e2d8ee;
+  font-family: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f071a;
+    --panel: #1e0b2e;
+    --text: #f5effc;
+    --muted: #dac8e7;
+    --accent: #c084fc;
+    --on-accent: #260541;
+    --border: #53376a;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); line-height: 1.65; }
+a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible { outline: .15rem solid var(--accent); outline-offset: .25rem; }
+.shell { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.25rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+.brand img { border-radius: .6rem; }
+.hero, .article { background: var(--panel); border: 1px solid var(--border); border-radius: 1.35rem; padding: clamp(1.25rem, 5vw, 3rem); margin-block: .7rem 1.5rem; }
+.hero { padding-block: clamp(2rem, 8vw, 4.5rem); }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 3.7rem); margin-block: 0 1rem; letter-spacing: -.045em; }
+h2 { font-size: 1.4rem; margin-block: 2rem .6rem; letter-spacing: -.02em; }
+.article > h2:first-child { margin-block-start: 0; }
+p { margin-block: .55rem 1rem; }
+.article > p:last-child { margin-bottom: 0; }
+.intro { color: var(--muted); font-size: 1.2rem; max-width: 36rem; }
+.date { color: var(--muted); margin-block: .5rem 1.5rem; }
+.button { display: inline-block; margin-top: .5rem; padding: .65rem 1.15rem; background: var(--accent); color: var(--on-accent); border-radius: .7rem; font-weight: 650; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.skip-link { position: absolute; left: 1rem; transform: translateY(-150%); background: var(--panel); padding: .4rem .75rem; z-index: 1; }
+.skip-link:focus { transform: translateY(.5rem); }
